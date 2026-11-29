@@ -1,37 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ef">
-    <title>Digit Lab — AI Sketchpad</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <main class="app">
-    <header>
-      <div class="brand"><span class="brand-mark">D</span><span>digit lab <i> / </i> playground</span><span class="model-pill"><span class="live-dot"></span> CNN MODEL</span></div>
-      <div class="hero-copy">
-        <div><p class="eyebrow">A LITTLE MACHINE LEARNING, BY HAND</p><h1>What number<br>do you <em>see?</em></h1></div>
-        <p class="subtitle">Sketch any digit. Watch the model<br>think through its answer in real time.</p>
-      </div>
-    </header>
-
-    <section class="workspace">
-      <div class="draw-panel">
-        <div class="panel-heading"><div><span class="step">01</span><h2>Your sketch</h2></div><span class="hint">DRAW A DIGIT · 0—9</span></div>
-        <div class="canvas-wrap"><canvas id="drawCanvas" width="280" height="280" aria-label="Digit drawing canvas" role="img"></canvas><span class="canvas-guide" aria-hidden="true">start here</span></div>
-        <div class="actions">
-          <button id="clearBtn" class="secondary" type="button"><span>↺</span> Clear</button>
-          <button id="predictBtn" class="primary" type="button">Run prediction <span>↗</span></button>
-        </div>
-        <p id="status" class="status"><span class="status-dot"></span> Start drawing to see predictions.</p>
-      </div>
-
-      <div class="result-panel">
-        <div class="panel-heading">
-          <div><span class="step">02</span><h2>Model's answer</h2></div>
-          <span class="hint live-label"><span class="live-dot"></span> LIVE</span>
-        </div>
-        <div class="prediction-card">
-          <div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f4ef"><meta name="description" content="Draw a digit and see a trained MNIST convolutional neural network classify it live."><title>Digit Lab — AI Sketchpad</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="app"><header><div class="brand"><span class="brand-mark">D</span><span>digit lab <i>/</i> playground</span><span class="model-pill"><span class="live-dot"></span> TRAINED CNN</span></div><div class="hero-copy"><div><p class="eyebrow">A LITTLE MACHINE LEARNING, BY HAND</p><h1>What number<br>do you <em>see?</em></h1></div><p class="subtitle">Draw a digit. The trained model runs right here in your browser—no Python server needed.</p></div></header>
+<section class="workspace"><div class="draw-panel"><div class="panel-heading"><div><span class="step">01</span><h2>Your sketch</h2></div><span class="hint">DRAW A DIGIT · 0—9</span></div><div class="canvas-wrap"><canvas id="drawCanvas" width="280" height="280" aria-label="Drawing area for a digit" role="img"></canvas><span class="canvas-guide" id="canvasGuide">Draw here</span></div><div class="actions"><button id="clearBtn" class="secondary" type="button">↺ &nbsp;Clear</button><button id="predictBtn" class="primary" type="button">Run prediction <span>↗</span></button></div><p id="status" class="status" aria-live="polite"><span class="status-dot"></span> Loading the trained CNN…</p></div>
+<div class="result-panel"><div class="panel-heading"><div><span class="step">02</span><h2>Model's answer</h2></div><span class="hint live-label"><span class="live-dot"></span> LIVE</span></div><div class="prediction-card"><div><span class="result-label">MOST LIKELY</span><div id="predictedDigit" class="predicted-digit">?</div></div><div class="confidence"><span class="result-label">Confidence</span><strong id="confidence">—</strong></div></div><div class="prob-title"><h3>What it could be</h3><span>PROBABILITY</span></div><div id="probabilityList" class="probability-list"></div></div></section><footer><span>BUILT TO LEARN</span><span>MNIST · 10 DIGITS · CONVOLUTIONAL NEURAL NETWORK</span></footer></main><script src="app.js"></script></body></html>
